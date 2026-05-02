@@ -1,0 +1,289 @@
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local UICorner_Main = Instance.new("UICorner")
+local TitleBar = Instance.new("Frame")
+local Title = Instance.new("TextLabel")
+local MinimizeBtn = Instance.new("TextButton")
+local Content = Instance.new("Frame")
+local ScrollList = Instance.new("ScrollingFrame")
+local UIListLayout = Instance.new("UIListLayout")
+local InputFrame = Instance.new("Frame")
+
+local HttpService = game:GetService("HttpService")
+local MarketplaceService = game:GetService("MarketplaceService")
+local TeleportService = game:GetService("TeleportService")
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local FileName = "FanzzzHub_V3_Storage.json"
+
+local function SaveToFile(data)
+    writefile(FileName, HttpService:JSONEncode(data))
+end
+
+local function LoadFromFile()
+    if isfile(FileName) then
+        local success, result = pcall(function()
+            return HttpService:JSONDecode(readfile(FileName))
+        end)
+        if success then return result end
+    end
+    return {}
+end
+
+ScreenGui.Name = "FanzzzHub_Update_Final"
+ScreenGui.Parent = game.CoreGui
+ScreenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+MainFrame.Position = UDim2.new(0.5, -300, 0.5, -200)
+MainFrame.Size = UDim2.new(0, 600, 0, 400)
+MainFrame.Active = true
+MainFrame.Draggable = true
+
+UICorner_Main.CornerRadius = UDim.new(0, 15)
+UICorner_Main.Parent = MainFrame
+
+TitleBar.Name = "TitleBar"
+TitleBar.Parent = MainFrame
+TitleBar.BackgroundColor3 = Color3.fromRGB(22, 22, 22)
+TitleBar.Size = UDim2.new(1, 0, 0, 50)
+
+local UICorner_T = Instance.new("UICorner")
+UICorner_T.CornerRadius = UDim.new(0, 15)
+UICorner_T.Parent = TitleBar
+
+Title.Name = "Title"
+Title.Parent = TitleBar
+Title.BackgroundTransparency = 1
+Title.Position = UDim2.new(0, 20, 0, 0)
+Title.Size = UDim2.new(0, 400, 1, 0)
+Title.Font = Enum.Font.GothamBold
+Title.Text = "Fanzzzhub | Save Server Update V3.1"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 16
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+MinimizeBtn.Name = "MinimizeBtn"
+MinimizeBtn.Parent = TitleBar
+MinimizeBtn.BackgroundTransparency = 1
+MinimizeBtn.Position = UDim2.new(1, -50, 0, 0)
+MinimizeBtn.Size = UDim2.new(0, 50, 1, 0)
+MinimizeBtn.Font = Enum.Font.GothamBold
+MinimizeBtn.Text = "−"
+MinimizeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+MinimizeBtn.TextSize = 22
+
+Content.Name = "Content"
+Content.Parent = MainFrame
+Content.BackgroundTransparency = 1
+Content.Position = UDim2.new(0, 0, 0, 50)
+Content.Size = UDim2.new(1, 0, 1, -50)
+
+InputFrame.Name = "InputFrame"
+InputFrame.Parent = Content
+InputFrame.BackgroundColor3 = Color3.fromRGB(18, 18, 18)
+InputFrame.Position = UDim2.new(0.02, 0, 0.05, 0)
+InputFrame.Size = UDim2.new(0.35, 0, 0.9, 0)
+
+local UICorner_IF = Instance.new("UICorner")
+UICorner_IF.CornerRadius = UDim.new(0, 10)
+UICorner_IF.Parent = InputFrame
+
+local function CreateBox(name, placeholder, pos, sizeY)
+    local box = Instance.new("TextBox")
+    box.Name = name
+    box.Parent = InputFrame
+    box.BackgroundColor3 = Color3.fromRGB(28, 28, 28)
+    box.Position = pos
+    box.Size = UDim2.new(0.9, 0, 0, sizeY or 35)
+    box.Font = Enum.Font.Gotham
+    box.PlaceholderText = placeholder
+    box.Text = ""
+    box.TextColor3 = Color3.fromRGB(255, 255, 255)
+    box.TextSize = 12
+    local c = Instance.new("UICorner")
+    c.CornerRadius = UDim.new(0, 6)
+    c.Parent = box
+    return box
+end
+
+local InpName = CreateBox("InpName", "Nama Server...", UDim2.new(0.05, 0, 0.05, 0))
+local InpDesc = CreateBox("InpDesc", "Deskripsi...", UDim2.new(0.05, 0, 0.18, 0))
+local InpPass = CreateBox("InpPass", "Password (Opsional)...", UDim2.new(0.05, 0, 0.31, 0))
+
+local TypeBtn = Instance.new("TextButton")
+TypeBtn.Parent = InputFrame
+TypeBtn.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+TypeBtn.Position = UDim2.new(0.05, 0, 0.44, 0)
+TypeBtn.Size = UDim2.new(0.9, 0, 0, 35)
+TypeBtn.Font = Enum.Font.GothamBold
+TypeBtn.Text = "TYPE: PRIVATE"
+TypeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+TypeBtn.TextSize = 12
+Instance.new("UICorner", TypeBtn).CornerRadius = UDim.new(0, 6)
+
+local SaveBtn = Instance.new("TextButton")
+SaveBtn.Parent = InputFrame
+SaveBtn.BackgroundColor3 = Color3.fromRGB(0, 130, 255)
+SaveBtn.Position = UDim2.new(0.05, 0, 0.58, 0)
+SaveBtn.Size = UDim2.new(0.9, 0, 0, 40)
+SaveBtn.Font = Enum.Font.GothamBold
+SaveBtn.Text = "SAVE SERVER"
+SaveBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+SaveBtn.TextSize = 13
+Instance.new("UICorner", SaveBtn).CornerRadius = UDim.new(0, 6)
+
+local CreditLabel = Instance.new("TextLabel")
+CreditLabel.Parent = InputFrame
+CreditLabel.BackgroundTransparency = 1
+CreditLabel.Position = UDim2.new(0, 0, 0.85, 0)
+CreditLabel.Size = UDim2.new(1, 0, 0, 30)
+CreditLabel.Font = Enum.Font.GothamBold
+CreditLabel.Text = "Credit By Fanzzzhub Official"
+CreditLabel.TextColor3 = Color3.fromRGB(80, 80, 80)
+CreditLabel.TextSize = 10
+
+ScrollList.Name = "ScrollList"
+ScrollList.Parent = Content
+ScrollList.Active = true
+ScrollList.BackgroundTransparency = 1
+ScrollList.Position = UDim2.new(0.4, 0, 0.05, 0)
+ScrollList.Size = UDim2.new(0.58, 0, 0.9, 0)
+ScrollList.CanvasSize = UDim2.new(0, 0, 0, 0)
+ScrollList.ScrollBarThickness = 2
+
+UIListLayout.Parent = ScrollList
+UIListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+UIListLayout.Padding = UDim.new(0, 10)
+
+local serverType = "PRIVATE"
+TypeBtn.MouseButton1Click:Connect(function()
+    if serverType == "PRIVATE" then
+        serverType = "GLOBAL"
+        TypeBtn.Text = "TYPE: GLOBAL"
+        TypeBtn.TextColor3 = Color3.fromRGB(255, 215, 0)
+    else
+        serverType = "PRIVATE"
+        TypeBtn.Text = "TYPE: PRIVATE"
+        TypeBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    end
+end)
+
+local function NewEntry(data)
+    local Frame = Instance.new("Frame")
+    Frame.Size = UDim2.new(1, -10, 0, 95)
+    Frame.BackgroundColor3 = Color3.fromRGB(22, 22, 22)
+    local Corner = Instance.new("UICorner", Frame)
+    Corner.CornerRadius = UDim.new(0, 10)
+
+    local Tag = Instance.new("TextLabel", Frame)
+    Tag.Text = "["..data.Type.."]"
+    Tag.Size = UDim2.new(0, 70, 0, 20)
+    Tag.Position = UDim2.new(0, 10, 0, 10)
+    Tag.BackgroundTransparency = 1
+    Tag.Font = Enum.Font.GothamBold
+    Tag.TextSize = 11
+    Tag.TextColor3 = data.Type == "GLOBAL" and Color3.fromRGB(255, 215, 0) or Color3.fromRGB(180, 180, 180)
+
+    local NameL = Instance.new("TextLabel", Frame)
+    NameL.Text = data.Name
+    NameL.Size = UDim2.new(0.5, 0, 0, 20)
+    NameL.Position = UDim2.new(0, 80, 0, 10)
+    NameL.BackgroundTransparency = 1
+    NameL.Font = Enum.Font.GothamBold
+    NameL.TextSize = 14
+    NameL.TextColor3 = Color3.fromRGB(255, 255, 255)
+    NameL.TextXAlignment = Enum.TextXAlignment.Left
+
+    local DescL = Instance.new("TextLabel", Frame)
+    DescL.Text = data.Desc ~= "" and data.Desc or "No Description Provided"
+    DescL.Size = UDim2.new(0.9, 0, 0, 20)
+    DescL.Position = UDim2.new(0, 10, 0, 32)
+    DescL.BackgroundTransparency = 1
+    DescL.Font = Enum.Font.Gotham
+    DescL.TextSize = 11
+    DescL.TextColor3 = Color3.fromRGB(140, 140, 140)
+    DescL.TextXAlignment = Enum.TextXAlignment.Left
+
+    local StatsL = Instance.new("TextLabel", Frame)
+    StatsL.Text = "Players: " .. data.Players .. " | ID: " .. string.sub(data.JobId, 1, 8) .. "..."
+    StatsL.Size = UDim2.new(0.9, 0, 0, 20)
+    StatsL.Position = UDim2.new(0, 10, 0, 52)
+    StatsL.BackgroundTransparency = 1
+    StatsL.Font = Enum.Font.GothamMedium
+    StatsL.TextSize = 10
+    StatsL.TextColor3 = Color3.fromRGB(0, 180, 255)
+    StatsL.TextXAlignment = Enum.TextXAlignment.Left
+
+    local Join = Instance.new("TextButton", Frame)
+    Join.Size = UDim2.new(0, 90, 0, 40)
+    Join.Position = UDim2.new(1, -100, 0, 27)
+    Join.BackgroundColor3 = Color3.fromRGB(34, 150, 80)
+    Join.Text = "TELEPORT"
+    Join.Font = Enum.Font.GothamBold
+    Join.TextColor3 = Color3.fromRGB(255, 255, 255)
+    Join.TextSize = 11
+    Instance.new("UICorner", Join).CornerRadius = UDim.new(0, 8)
+
+    Join.MouseButton1Click:Connect(function()
+        if data.Pass ~= "" then
+            Join.Text = "LOCKED"
+            wait(0.5)
+            Join.Text = "TELEPORT"
+        end
+        TeleportService:TeleportToPlaceInstance(data.PlaceId, data.JobId, Players.LocalPlayer)
+    end)
+
+    Frame.Parent = ScrollList
+    ScrollList.CanvasSize = UDim2.new(0, 0, 0, UIListLayout.AbsoluteContentSize.Y)
+end
+
+local function Refresh()
+    for _, v in pairs(ScrollList:GetChildren()) do if v:IsA("Frame") then v:Destroy() end end
+    local currentData = LoadFromFile()
+    for _, item in pairs(currentData) do
+        if item.PlaceId == game.PlaceId then
+            NewEntry(item)
+        end
+    end
+end
+
+SaveBtn.MouseButton1Click:Connect(function()
+    local data = LoadFromFile()
+    local gameInfo = MarketplaceService:GetProductInfo(game.PlaceId)
+    
+    table.insert(data, {
+        Name = InpName.Text ~= "" and InpName.Text or "Unnamed Server",
+        Desc = InpDesc.Text,
+        Pass = InpPass.Text,
+        Type = serverType,
+        Players = #Players:GetPlayers(),
+        Game = gameInfo.Name,
+        JobId = game.JobId,
+        PlaceId = game.PlaceId,
+        Timestamp = os.time()
+    })
+    
+    SaveToFile(data)
+    InpName.Text = ""
+    InpDesc.Text = ""
+    InpPass.Text = ""
+    Refresh()
+end)
+
+MinimizeBtn.MouseButton1Click:Connect(function()
+    if Content.Visible then
+        MainFrame:TweenSize(UDim2.new(0, 600, 0, 50), "Out", "Quad", 0.3, true)
+        Content.Visible = false
+        MinimizeBtn.Text = "+"
+    else
+        MainFrame:TweenSize(UDim2.new(0, 600, 0, 400), "Out", "Quad", 0.3, true)
+        Content.Visible = true
+        MinimizeBtn.Text = "−"
+    end
+end)
+
+Refresh()
